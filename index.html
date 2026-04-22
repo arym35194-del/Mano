@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق صيّفها - شاليهات حفر الباطن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00a8ff;
+            --secondary: #fbc531;
+            --bg: #f5f6fa;
+            --text: #2f3640;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--primary), #0097e6);
+            color: var(--white);
+            padding: 30px 20px;
+            border-radius: 0 0 30px 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { font-size: 1.8rem; font-weight: 800; }
+        header p { font-size: 0.9rem; opacity: 0.9; }
+
+        /* شريط البحث */
+        .search-bar {
+            margin: -25px 20px 20px;
+            background: var(--white);
+            padding: 10px 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .search-bar input { border: none; width: 100%; padding: 10px; outline: none; font-size: 1rem; }
+
+        /* التصنيفات */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            padding: 0 20px 20px;
+            overflow-x: auto;
+        }
+        .tab {
+            background: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #dcdde1;
+        }
+        .tab.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+        /* بطاقات الشاليهات */
+        .container { padding: 0 20px; }
+        .chalet-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: var(--text);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+        .chalet-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        .chalet-info { padding: 20px; }
+        .chalet-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .location { font-size: 0.85rem; color: #7f8c8d; margin-bottom: 15px; display: block; }
+        
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f2f6;
+            padding-top: 15px;
+        }
+        .price { font-weight: 800; font-size: 1.1rem; color: var(--primary); }
+        .old-price { font-size: 0.85rem; color: #95a5a6; text-decoration: line-through; margin-left: 10px; }
+        .book-btn {
+            background: var(--text);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* الملاحة السفلية */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            border-radius: 20px 20px 0 0;
+        }
+        .nav-item { text-align: center; color: #7f8c8d; font-size: 0.75rem; text-decoration: none; }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>صيّفها ☀️</h1>
+        <p>شاليهات حفر الباطن في يدك</p>
+    </header>
+
+    <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" placeholder="ابحث عن شاليه، حي، أو عرض...">
+    </div>
+
+    <div class="tabs">
+        <div class="tab active">الكل</div>
+        <div class="tab">عروض الويكيند 🔥</div>
+        <div class="tab">أيام الأسبوع 🗓️</div>
+        <div class="tab">قريب مني 📍</div>
+    </div>
+
+    <div class="container">
+        
+        <div class="chalet-card">
+            <div class="badge">خصم الويكيند 20%</div>
+            <div class="chalet-img" style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=2070');"></div>
+            <div class="chalet-info">
+                <h3>شاليه لافندر الملكي</h3>
+                <span class="location">📍 حفر الباطن - حي النايفية</span>
+                <div class="price-section">
+                    <div>
+                        <span class="price">800 ر.س</span>
+                        <span class="old-price">1000 ر.س</span>
+                    </div>
+                    <a href="#" class="book-btn">حجز الآن</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="chalet-card">
+            <div class="badge" style="background: #2ecc71; color: white;">عرض منتصف الأسبوع</div>
+            <div class="chalet-img" style="background-image: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=2070');"></div>
+            <div class="chalet-info">
+                <h3>منتجع الريم السياحي</h3>
+                <span class="location">📍 حفر الباطن - طريق الكويت</span>
+                <div class="price-section">
+                    <div>
+                        <span class="price">450 ر.س</span>
+                        <span class="old-price">700 ر.س</span>
+                    </div>
+                    <a href="#" class="book-btn">حجز الآن</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="chalet-card">
+            <div class="chalet-img" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070');"></div>
+            <div class="chalet-info">
+                <h3>شاليهات أماسي</h3>
+                <span class="location">📍 حفر الباطن - حي المروج</span>
+                <div class="price-section">
+                    <div>
+                        <span class="price">600 ر.س</span>
+                    </div>
+                    <a href="#" class="book-btn">حجز الآن</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            الرئيسية
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">🏷️</span>
+            العروض
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">📅</span>
+            حجوزاتي
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">👤</span>
+            حسابي
+        </a>
+    </nav>
+
+    <script>
+        // إضافة تفاعل بسيط للتابات
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
